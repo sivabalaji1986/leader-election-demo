@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: stream Redis pub/sub to the browser
+
+**File:** `monitor/src/main/java/com/example/monitor/RedisListenerConfig.java`
+**What:** Lettuce listener on request, reply and lock channels.
+**Why:** Surface forwarding traffic live.
+
 ## 2026-06-26 — feat: add /stream SSE endpoint
 
 **File:** `monitor/src/main/java/com/example/monitor/StreamController.java`
