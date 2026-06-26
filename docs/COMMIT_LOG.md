@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - start monitor
+
+**File:** `docs/images/07-start-monitor.png`
+**What:** Terminal showing the monitor starting on 8090.
+**Why:** Illustrate run step 5 in the README.
+
 ## 2026-06-26 — docs: add screenshot - start load balancer
 
 **File:** `docs/images/06-start-load-balancer.png`
