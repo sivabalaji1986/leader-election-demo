@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add app-a Spring Boot entrypoint
+
+**File:** `app-a/src/main/java/com/example/appa/AppAApplication.java`
+**What:** Main class enabling scheduling and config properties.
+**Why:** Bootstraps the App-A service.
+
 ## 2026-06-26 — feat: add app-a configuration
 
 **File:** `app-a/src/main/resources/application.yml`
