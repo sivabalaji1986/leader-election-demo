@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add single App-B WebSocket client
+
+**File:** `app-a/src/main/java/com/example/appa/appb/AppBClient.java`
+**What:** Leader-only connect, send and receive to App-B.
+**Why:** Hold the one upstream connection.
+
 ## 2026-06-26 — feat: handle customer sessions and reply routing
 
 **File:** `app-a/src/main/java/com/example/appa/customer/CustomerWebSocketHandler.java`
