@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add Nginx config for App-A ports 8081-8086
+
+**File:** `lb/nginx.conf`
+**What:** WebSocket-aware round-robin upstream over the six instance ports.
+**Why:** Spread customer connections without needing sticky sessions.
+
 ## 2026-06-26 — feat: add optional Nginx load balancer compose file
 
 **File:** `docker-compose.lb.yml`
