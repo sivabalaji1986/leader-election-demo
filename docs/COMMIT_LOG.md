@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - start mock App-B
+
+**File:** `docs/images/02-start-mock-app-b.png`
+**What:** Terminal showing mock App-B starting on 9000.
+**Why:** Illustrate run step 2 in the README.
+
 ## 2026-06-26 — docs: add screenshot - start Redis
 
 **File:** `docs/images/01-start-redis.png`
