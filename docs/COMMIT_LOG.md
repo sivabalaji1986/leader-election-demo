@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - app-a-2 follower
+
+**File:** `docs/images/04-start-app-a-2-follower.png`
+**What:** Terminal showing app-a-2 waiting as a follower.
+**Why:** Illustrate run step 3 (follower) in the README.
+
 ## 2026-06-26 — docs: add screenshot - app-a-1 becomes leader
 
 **File:** `docs/images/03-start-app-a-1-leader.png`
