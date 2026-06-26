@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: register /app-b WebSocket handler
+
+**File:** `mock-app-b/src/main/java/com/example/mockappb/AppBWebSocketConfig.java`
+**What:** Maps the /app-b endpoint.
+**Why:** Endpoint that App-A connects to.
+
 ## 2026-06-26 — feat: add mock App-B entrypoint
 
 **File:** `mock-app-b/src/main/java/com/example/mockappb/MockAppBApplication.java`
