@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add app-a configuration
+
+**File:** `app-a/src/main/resources/application.yml`
+**What:** Sets port, instance-id, Redis address, App-B URL and leader lease.
+**Why:** Per-instance runtime configuration.
+
 ## 2026-06-26 — chore: add app-a module POM
 
 **File:** `app-a/pom.xml`

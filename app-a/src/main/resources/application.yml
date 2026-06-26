@@ -1,0 +1,19 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: app-a
+
+app:
+  # Unique per instance. Defaults to "app-a-<port>" if not set.
+  instance-id: ${APP_INSTANCE_ID:app-a-${server.port}}
+  redis-address: ${APP_REDIS_ADDRESS:redis://127.0.0.1:6379}
+  app-b-url: ${APP_APP_B_URL:ws://127.0.0.1:9000/app-b}
+  # Leader lock lease. The leader renews well within this window; if it dies,
+  # another instance takes over after roughly this long.
+  leader-lease-ms: ${APP_LEADER_LEASE_MS:10000}
+
+logging:
+  level:
+    com.example.appa: INFO
