@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - start load balancer
+
+**File:** `docs/images/06-start-load-balancer.png`
+**What:** Terminal showing the Nginx LB starting on 8080.
+**Why:** Illustrate run step 4 in the README.
+
 ## 2026-06-26 — docs: add screenshot - app-a-3 follower
 
 **File:** `docs/images/05-start-app-a-3-follower.png`
