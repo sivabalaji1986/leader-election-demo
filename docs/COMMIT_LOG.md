@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add monitor configuration
+
+**File:** `monitor/src/main/resources/application.yml`
+**What:** Sets server port 8090 and Redis host/port.
+**Why:** Runtime config for the monitor.
+
 ## 2026-06-26 — chore: add monitor module POM
 
 **File:** `monitor/pom.xml`

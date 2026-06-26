@@ -1,0 +1,14 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: monitor
+  data:
+    redis:
+      host: ${MONITOR_REDIS_HOST:127.0.0.1}
+      port: ${MONITOR_REDIS_PORT:6379}
+
+logging:
+  level:
+    com.example.monitor: INFO
