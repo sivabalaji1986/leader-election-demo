@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - failover leader change
+
+**File:** `docs/images/12-failover-leader-changes.png`
+**What:** wscat showing leaderInstance change after the leader was killed.
+**Why:** Illustrate Test 3 failover.
+
 ## 2026-06-26 — docs: add screenshot - monitor with app-a-1 leader
 
 **File:** `docs/images/11-monitor-leader-app-a-1.png`
