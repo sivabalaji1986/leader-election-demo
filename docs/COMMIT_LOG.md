@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: register customer WebSocket endpoint
+
+**File:** `app-a/src/main/java/com/example/appa/config/CustomerWebSocketConfig.java`
+**What:** Maps the /ws/customer handler.
+**Why:** Customer-facing entry point on every instance.
+
 ## 2026-06-26 — feat: configure Redisson client
 
 **File:** `app-a/src/main/java/com/example/appa/config/RedissonConfig.java`
