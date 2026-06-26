@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — chore: add monitor module POM
+
+**File:** `monitor/pom.xml`
+**What:** Depends on Spring Web and Spring Data Redis (Lettuce).
+**Why:** Build the live monitor viewer.
+
 ## 2026-06-26 — feat: enforce single connection in mock App-B
 
 **File:** `mock-app-b/src/main/java/com/example/mockappb/SingleConnectionHandler.java`
