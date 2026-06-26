@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add monitor entrypoint
+
+**File:** `monitor/src/main/java/com/example/monitor/MonitorApplication.java`
+**What:** Main class with scheduling enabled.
+**Why:** Bootstraps the monitor.
+
 ## 2026-06-26 — feat: add monitor configuration
 
 **File:** `monitor/src/main/resources/application.yml`
