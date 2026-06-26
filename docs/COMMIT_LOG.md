@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add /stream SSE endpoint
+
+**File:** `monitor/src/main/java/com/example/monitor/StreamController.java`
+**What:** Registers a new emitter per browser.
+**Why:** Source for the browser EventSource.
+
 ## 2026-06-26 — feat: add SSE fan-out for monitor clients
 
 **File:** `monitor/src/main/java/com/example/monitor/MonitorStream.java`
