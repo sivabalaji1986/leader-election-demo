@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add inter-instance message envelope
+
+**File:** `app-a/src/main/java/com/example/appa/transport/Envelope.java`
+**What:** Request/reply DTO carrying corrId, origin and leader id.
+**Why:** Define the pub/sub payload format.
+
 ## 2026-06-26 — feat: add Redisson leader election and App-B ownership
 
 **File:** `app-a/src/main/java/com/example/appa/leader/LeadershipManager.java`
