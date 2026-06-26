@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - start Redis
+
+**File:** `docs/images/01-start-redis.png`
+**What:** Terminal showing docker compose starting Redis.
+**Why:** Illustrate run step 1 in the README.
+
 ## 2026-06-26 — docs: add git-commit skill
 
 **File:** `.claude/skills/git-commit/SKILL.md`
