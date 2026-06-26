@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — chore: add run script for an App-A instance
+
+**File:** `run-app-a.sh`
+**What:** Starts one App-A with a given port and instance-id.
+**Why:** Convenience for launching instances locally.
+
 ## 2026-06-26 — feat: add Nginx config for App-A ports 8081-8086
 
 **File:** `lb/nginx.conf`
