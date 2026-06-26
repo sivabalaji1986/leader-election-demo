@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - monitor with app-a-1 leader
+
+**File:** `docs/images/11-monitor-leader-app-a-1.png`
+**What:** Monitor UI showing app-a-1 as leader and the live stream.
+**Why:** Illustrate the monitor section.
+
 ## 2026-06-26 — docs: add screenshot - App-B rejects second connection
 
 **File:** `docs/images/10-app-b-rejects-second-connection.png`
