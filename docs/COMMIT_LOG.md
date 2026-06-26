@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — chore: add mock-app-b module POM
+
+**File:** `mock-app-b/pom.xml`
+**What:** Depends on Spring Boot WebSocket.
+**Why:** Build the App-B stand-in.
+
 ## 2026-06-26 — feat: forward requests to leader and route replies back
 
 **File:** `app-a/src/main/java/com/example/appa/transport/ForwardingService.java`
