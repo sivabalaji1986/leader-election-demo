@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - monitor after failover
+
+**File:** `docs/images/13-monitor-after-failover-app-a-2.png`
+**What:** Monitor UI showing app-a-2 as the new leader.
+**Why:** Illustrate Test 3 failover in the monitor.
+
 ## 2026-06-26 — docs: add screenshot - failover leader change
 
 **File:** `docs/images/12-failover-leader-changes.png`
