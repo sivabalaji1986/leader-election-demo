@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add Redisson leader election and App-B ownership
+
+**File:** `app-a/src/main/java/com/example/appa/leader/LeadershipManager.java`
+**What:** Acquires, holds and releases the lock and publishes the leader key.
+**Why:** Guarantee exactly one App-B owner with failover.
+
 ## 2026-06-26 — feat: add single App-B WebSocket client
 
 **File:** `app-a/src/main/java/com/example/appa/appb/AppBClient.java`
