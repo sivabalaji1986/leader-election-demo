@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>App-A ↔ App-B — Redis monitor</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --card: #ffffff; --line: #e3e0d8; --ink: #1f1f1f;
+    --muted: #6b6b6b; --accent: #3b6fb0; --req: #2f8f5b; --rep: #b06a1f; --lock: #7a52c7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { padding: 16px 22px; border-bottom: 1px solid var(--line); display: flex;
+           align-items: center; gap: 12px; background: var(--card); }
+  header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #bbb; }
+  .dot.live { background: var(--req); }
+  .conn { font-size: 12px; color: var(--muted); }
+  .wrap { display: grid; grid-template-columns: 320px 1fr; gap: 16px; padding: 16px 22px; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em;
+             color: var(--muted); margin: 0 0 12px; }
+  .leader { font-size: 26px; font-weight: 700; }
+  .leader.none { color: var(--muted); font-weight: 600; font-size: 18px; }
+  .kv { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0;
+        border-top: 1px dashed var(--line); }
+  .kv span:first-child { color: var(--muted); }
+  .ttlbar { height: 8px; background: #eee; border-radius: 5px; overflow: hidden; margin-top: 6px; }
+  .ttlfill { height: 100%; width: 0; background: var(--accent); transition: width .3s linear; }
+  .token { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+           color: var(--muted); word-break: break-all; }
+  .loghead { display: flex; justify-content: space-between; align-items: center; }
+  .btn { font-size: 12px; border: 1px solid var(--line); background: var(--card);
+         border-radius: 7px; padding: 4px 10px; cursor: pointer; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 8px;
+       position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--line); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px;
+         border-radius: 20px; color: #fff; white-space: nowrap; }
+  .tag.request { background: var(--req); }
+  .tag.reply { background: var(--rep); }
+  .tag.lock-event { background: var(--lock); }
+  .chan { font-family: ui-monospace, Menlo, monospace; color: var(--muted); white-space: nowrap; }
+  .body { font-family: ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
+  .time { color: var(--muted); white-space: nowrap; }
+  .empty { color: var(--muted); padding: 18px 8px; }
+</style>
+</head>
+<body>
+  <header>
+    <span id="dot" class="dot"></span>
+    <h1>App-A ↔ App-B — live Redis monitor</h1>
+    <span id="conn" class="conn">connecting…</span>
+  </header>
+
+  <div class="wrap">
+    <div class="card" id="status">
+      <h2>Leader &amp; lock</h2>
+      <div id="leader" class="leader none">— no leader —</div>
+      <div class="kv"><span>Lock held</span><span id="held">—</span></div>
+      <div class="kv"><span>Lock TTL</span><span id="ttl">—</span></div>
+      <div class="ttlbar"><div id="ttlfill" class="ttlfill"></div></div>
+      <div class="kv" style="border-top:none;margin-top:10px"><span>Lock owner token</span></div>
+      <div id="token" class="token">—</div>
+    </div>
+
+    <div class="card">
+      <div class="loghead">
+        <h2>Redis pub/sub stream</h2>
+        <button class="btn" onclick="rows.length=0;render()">clear</button>
+      </div>
+      <table>
+        <thead><tr><th>time</th><th>type</th><th>channel</th><th>message</th></tr></thead>
+        <tbody id="log"><tr><td colspan="4" class="empty">Waiting for traffic… send a message through the LB or an App-A port.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+  const LEASE_MS = 10000;        // matches APP_LEADER_LEASE_MS default, for the TTL bar
+  const MAX_ROWS = 200;
+  const rows = [];
+
+  const $ = id => document.getElementById(id);
+
+  function fmtTime(ts) {
+    const d = new Date(ts);
+    return d.toLocaleTimeString([], {hour12:false}) + '.' + String(d.getMilliseconds()).padStart(3,'0');
+  }
+
+  // Strip Redisson/Jackson type noise and pretty-print the envelope.
+  function cleanBody(raw) {
+    try {
+      const o = JSON.parse(raw);
+      if (o && typeof o === 'object') { delete o['@class']; return JSON.stringify(o); }
+    } catch (e) {}
+    return raw;
+  }
+
+  function render() {
+    const log = $('log');
+    if (rows.length === 0) {
+      log.innerHTML = '<tr><td colspan="4" class="empty">Waiting for traffic…</td></tr>';
+      return;
+    }
+    log.innerHTML = rows.map(r => `
+      <tr>
+        <td class="time">${fmtTime(r.ts)}</td>
+        <td><span class="tag ${r.kind}">${r.kind}</span></td>
+        <td class="chan">${r.channel}</td>
+        <td class="body">${cleanBody(r.body)}</td>
+      </tr>`).join('');
+  }
+
+  function addRow(ev) {
+    rows.unshift(ev);
+    if (rows.length > MAX_ROWS) rows.length = MAX_ROWS;
+    render();
+  }
+
+  const es = new EventSource('/stream');
+  es.onopen  = () => { $('dot').classList.add('live'); $('conn').textContent = 'connected'; };
+  es.onerror = () => { $('dot').classList.remove('live'); $('conn').textContent = 'disconnected — retrying…'; };
+
+  es.addEventListener('pubsub', e => addRow(JSON.parse(e.data)));
+
+  es.addEventListener('lock', e => {
+    const s = JSON.parse(e.data);
+    const leaderEl = $('leader');
+    if (s.leaderInstance) {
+      leaderEl.textContent = s.leaderInstance;
+      leaderEl.classList.remove('none');
+    } else {
+      leaderEl.textContent = '— no leader —';
+      leaderEl.classList.add('none');
+    }
+    $('held').textContent = s.lockHeld ? 'yes' : 'no';
+    const ttl = s.lockTtlMs;
+    if (ttl != null && ttl > 0) {
+      $('ttl').textContent = (ttl/1000).toFixed(1) + 's';
+      $('ttlfill').style.width = Math.min(100, (ttl/LEASE_MS)*100) + '%';
+    } else {
+      $('ttl').textContent = (ttl === -1) ? 'no expiry' : 'none';
+      $('ttlfill').style.width = '0%';
+    }
+    $('token').textContent = s.ownerToken || '—';
+  });
+</script>
+</body>
+</html>

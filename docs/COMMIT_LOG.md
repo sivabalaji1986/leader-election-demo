@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add monitor web UI
+
+**File:** `monitor/src/main/resources/static/index.html`
+**What:** Leader/lock panel plus a live pub/sub log.
+**Why:** Visualize election and forwarding in a browser.
+
 ## 2026-06-26 — feat: poll leader lock state for the monitor
 
 **File:** `monitor/src/main/java/com/example/monitor/LockPoller.java`
