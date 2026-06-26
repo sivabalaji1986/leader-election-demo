@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add git-commit skill
+
+**File:** `.claude/skills/git-commit/SKILL.md`
+**What:** File-by-file commit workflow with a docs/COMMIT_LOG.md entry per commit.
+**Why:** Standardize how changes are committed for this project.
+
 ## 2026-06-26 — feat: add monitor web UI
 
 **File:** `monitor/src/main/resources/static/index.html`
