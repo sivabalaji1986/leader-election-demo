@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: poll leader lock state for the monitor
+
+**File:** `monitor/src/main/java/com/example/monitor/LockPoller.java`
+**What:** Reads the leader key and lock TTL once a second.
+**Why:** Show current leader and watchdog renewal.
+
 ## 2026-06-26 — feat: stream Redis pub/sub to the browser
 
 **File:** `monitor/src/main/java/com/example/monitor/RedisListenerConfig.java`
