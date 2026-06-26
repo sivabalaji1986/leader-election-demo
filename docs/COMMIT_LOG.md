@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add optional Nginx load balancer compose file
+
+**File:** `docker-compose.lb.yml`
+**What:** Brings up Nginx on port 8080 in front of the App-A instances.
+**Why:** Give customers one stable entry point across instances.
+
 ## 2026-06-26 — chore: add Redis service for local coordination
 
 **File:** `docker-compose.yml`
