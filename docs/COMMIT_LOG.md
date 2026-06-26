@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: enforce single connection in mock App-B
+
+**File:** `mock-app-b/src/main/java/com/example/mockappb/SingleConnectionHandler.java`
+**What:** Accepts one connection, rejects others with code 4090, echoes requests.
+**Why:** Reproduce the real App-B one-connection constraint.
+
 ## 2026-06-26 — feat: register /app-b WebSocket handler
 
 **File:** `mock-app-b/src/main/java/com/example/mockappb/AppBWebSocketConfig.java`
