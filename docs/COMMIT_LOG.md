@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add app-a configuration properties
+
+**File:** `app-a/src/main/java/com/example/appa/AppProperties.java`
+**What:** Binds app.* settings including App-B URL and lease.
+**Why:** Typed access to per-instance config.
+
 ## 2026-06-26 — feat: add app-a Spring Boot entrypoint
 
 **File:** `app-a/src/main/java/com/example/appa/AppAApplication.java`
