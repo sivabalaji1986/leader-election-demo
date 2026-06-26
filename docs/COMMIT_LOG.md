@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: configure Redisson client
+
+**File:** `app-a/src/main/java/com/example/appa/config/RedissonConfig.java`
+**What:** Defines a RedissonClient with JSON codec and lock watchdog timeout.
+**Why:** Provide the distributed lock and pub/sub backend.
+
 ## 2026-06-26 — feat: add app-a configuration properties
 
 **File:** `app-a/src/main/java/com/example/appa/AppProperties.java`
