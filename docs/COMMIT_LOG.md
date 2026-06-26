@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: forward requests to leader and route replies back
+
+**File:** `app-a/src/main/java/com/example/appa/transport/ForwardingService.java`
+**What:** Uses Redis topics plus a correlation map.
+**Why:** Cross-instance request and response routing.
+
 ## 2026-06-26 — feat: add inter-instance message envelope
 
 **File:** `app-a/src/main/java/com/example/appa/transport/Envelope.java`
