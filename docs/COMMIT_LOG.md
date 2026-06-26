@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - App-B rejects second connection
+
+**File:** `docs/images/10-app-b-rejects-second-connection.png`
+**What:** wscat to App-B closing with code 4090.
+**Why:** Illustrate Test 4 single-connection constraint.
+
 ## 2026-06-26 — docs: add screenshot - request forwarded via follower
 
 **File:** `docs/images/09-request-forwarded-via-follower.png`
