@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — chore: add app-a module POM
+
+**File:** `app-a/pom.xml`
+**What:** Depends on Spring Boot WebSocket and Redisson.
+**Why:** Build the leader and forwarding service.
+
 ## 2026-06-26 — chore: add run script for the monitor UI
 
 **File:** `run-monitor.sh`
