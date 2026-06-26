@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — chore: add Redis service for local coordination
+
+**File:** `docker-compose.yml`
+**What:** Runs a single Redis 7 container on port 6379.
+**Why:** Backs leader election and pub/sub forwarding.
+
 ## 2026-06-26 — chore: add root Maven parent POM
 
 **File:** `pom.xml`
