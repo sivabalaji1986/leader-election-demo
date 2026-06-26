@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add SSE fan-out for monitor clients
+
+**File:** `monitor/src/main/java/com/example/monitor/MonitorStream.java`
+**What:** Tracks SseEmitters and broadcasts events.
+**Why:** Push live updates to connected browsers.
+
 ## 2026-06-26 — feat: add monitor entrypoint
 
 **File:** `monitor/src/main/java/com/example/monitor/MonitorApplication.java`
