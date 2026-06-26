@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - request forwarded via follower
+
+**File:** `docs/images/09-request-forwarded-via-follower.png`
+**What:** wscat reply where servedByInstance differs from leaderInstance.
+**Why:** Illustrate Test 1 forwarding path.
+
 ## 2026-06-26 — docs: add screenshot - request served by leader
 
 **File:** `docs/images/08-request-served-by-leader.png`
