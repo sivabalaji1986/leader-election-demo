@@ -1,0 +1,14 @@
+# Maven build output
+target/
+# Compiled artifacts
+*.class
+*.jar
+# Secrets / local overrides
+.env
+application-local.yml
+# Logs
+*.log
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
