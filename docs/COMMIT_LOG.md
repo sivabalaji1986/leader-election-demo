@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - app-a-3 follower
+
+**File:** `docs/images/05-start-app-a-3-follower.png`
+**What:** Terminal showing app-a-3 waiting as a follower.
+**Why:** Spare asset for the follower state.
+
 ## 2026-06-26 — docs: add screenshot - app-a-2 follower
 
 **File:** `docs/images/04-start-app-a-2-follower.png`
