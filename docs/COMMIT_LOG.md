@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — chore: add run script for mock App-B
+
+**File:** `run-mock-app-b.sh`
+**What:** Starts the App-B stand-in on port 9000.
+**Why:** Convenience for launching the upstream mock.
+
 ## 2026-06-26 — chore: add run script for an App-A instance
 
 **File:** `run-app-a.sh`
