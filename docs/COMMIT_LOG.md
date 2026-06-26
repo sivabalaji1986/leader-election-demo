@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add project README
+
+**File:** `README.md`
+**What:** Full documentation: purpose, run guide, tests, monitor and election deep-dive with screenshots.
+**Why:** Explain why the project exists and how to run and understand it.
+
 ## 2026-06-26 — docs: add screenshot - monitor after failover
 
 **File:** `docs/images/13-monitor-after-failover-app-a-2.png`
