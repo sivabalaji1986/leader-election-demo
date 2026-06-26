@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — docs: add screenshot - app-a-1 becomes leader
+
+**File:** `docs/images/03-start-app-a-1-leader.png`
+**What:** Terminal showing app-a-1 winning the lock and connecting to App-B.
+**Why:** Illustrate run step 3 (leader) in the README.
+
 ## 2026-06-26 — docs: add screenshot - start mock App-B
 
 **File:** `docs/images/02-start-mock-app-b.png`
