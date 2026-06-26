@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: handle customer sessions and reply routing
+
+**File:** `app-a/src/main/java/com/example/appa/customer/CustomerWebSocketHandler.java`
+**What:** Tags requests with a corrId and delivers enriched replies (servedBy/leader).
+**Why:** Own customer sessions and route responses back.
+
 ## 2026-06-26 — feat: register customer WebSocket endpoint
 
 **File:** `app-a/src/main/java/com/example/appa/config/CustomerWebSocketConfig.java`
