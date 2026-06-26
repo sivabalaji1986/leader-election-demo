@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — chore: add root Maven parent POM
+
+**File:** `pom.xml`
+**What:** Aggregates the app-a, mock-app-b and monitor modules on Java 17 / Spring Boot 3.2.5.
+**Why:** Single multi-module build for the whole demo.
+
 ## 2026-06-26 — chore: add .gitignore for build output and OS files
 
 **File:** `.gitignore`

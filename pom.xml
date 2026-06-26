@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>leader-election-demo</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>leader-election-demo</name>
+    <description>Demo: only one App-A instance holds the single connection to App-B; other instances forward traffic to it.</description>
+
+    <modules>
+        <module>mock-app-b</module>
+        <module>app-a</module>
+        <module>monitor</module>
+    </modules>
+
+    <properties>
+        <java.version>17</java.version>
+        <redisson.version>3.27.2</redisson.version>
+    </properties>
+</project>
