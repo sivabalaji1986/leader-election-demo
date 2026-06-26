@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add mock App-B entrypoint
+
+**File:** `mock-app-b/src/main/java/com/example/mockappb/MockAppBApplication.java`
+**What:** Main class for the stand-in.
+**Why:** Bootstraps mock App-B.
+
 ## 2026-06-26 — feat: add mock App-B configuration
 
 **File:** `mock-app-b/src/main/resources/application.yml`
