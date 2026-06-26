@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — feat: add mock App-B configuration
+
+**File:** `mock-app-b/src/main/resources/application.yml`
+**What:** Sets server port 9000 and logging.
+**Why:** Runtime config for the stand-in.
+
 ## 2026-06-26 — chore: add mock-app-b module POM
 
 **File:** `mock-app-b/pom.xml`

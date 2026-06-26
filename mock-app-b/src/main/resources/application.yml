@@ -1,0 +1,10 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: mock-app-b
+
+logging:
+  level:
+    com.example.mockappb: INFO
