@@ -1,5 +1,11 @@
 # Commit Log
 
+## 2026-06-26 — chore: add run script for the monitor UI
+
+**File:** `run-monitor.sh`
+**What:** Starts the monitor web app on port 8090.
+**Why:** Convenience for launching the live viewer.
+
 ## 2026-06-26 — chore: add run script for mock App-B
 
 **File:** `run-mock-app-b.sh`
